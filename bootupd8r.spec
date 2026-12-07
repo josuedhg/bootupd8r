@@ -8,13 +8,12 @@ Version: 1
 Release: 8%{?dist}
 Summary: Updates boot loaders
 
-License: GPLv3
-URL:     https://github.com/marta-lewandowska/bootupd8r
+License: GPL-3.0-or-later
+URL:	 https://github.com/rhboot/bootupd8r
 
-BuildRequires: git
-BuildRequires: make
+BuildRequires: git-core
 
-Source0: bootupd8r-%{version}.tar.xz
+Source0: https://github.com/rhboot/bootupd8r/archive/refs/tags/v%{version}.tar.gz
 
 # For %%_userunitdir and %%systemd_* macros
 BuildRequires:  systemd-rpm-macros
@@ -27,7 +26,7 @@ BuildArch: noarch
 bootupd8r creates a fallback mechanism on UEFI for installing new boot loaders.
 
 %prep
-%autosetup -S git_am
+%autosetup -C -S git_am
 
 %install
 install -m 0755 -d %{buildroot}%{_prefix}/lib/bootloader
