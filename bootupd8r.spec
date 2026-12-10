@@ -13,9 +13,9 @@ URL:	 https://github.com/rhboot/bootupd8r
 
 BuildRequires: git-core
 
-Source0: https://github.com/rhboot/bootupd8r/archive/refs/tags/v%{version}.tar.gz
+Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-# For %%_userunitdir and %%systemd_* macros
+%dnl For %%_userunitdir and %%systemd_* macros
 BuildRequires:  systemd-rpm-macros
 
 BuildArch: noarch
@@ -34,15 +34,11 @@ install -m 0755 -d %{buildroot}%{_sbindir}
 install -m 0755 -t %{buildroot}%{_sbindir} bootupd8r
 install -m 0755 -d %{buildroot}%{_unitdir}
 install -m 0644 -t %{buildroot}%{_unitdir} bootupd8r.service
-install -m 0755 -d %{buildroot}%{_presetdir}
-install -m 0644 -t %{buildroot}%{_presetdir} 91-bootupd8r.preset
 
 %files
-%defattr(-,root,root,-)
 %dir %{_prefix}/lib/bootloader
 %{_sbindir}/bootupd8r
 %{_unitdir}/bootupd8r.service
-%{_presetdir}/91-bootupd8r.preset
 
 %post
 %systemd_post bootupd8r.service
@@ -52,10 +48,9 @@ install -m 0644 -t %{buildroot}%{_presetdir} 91-bootupd8r.preset
 
 %postun
 %systemd_postun bootupd8r.service
-rm -rf /boot/efi/EFI_NEW/
 
 %posttrans
-. %{_sbindir}/bootupd8r create_boot_path
+%{_sbindir}/bootupd8r create_boot_path
 
 %changelog
 * Mon Dec 15 2025 Marta Lewandowska <mlewando@redhat.com> - 1-8
