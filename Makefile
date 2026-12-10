@@ -20,16 +20,16 @@ all:
 
 bootupd8r : bootupd8r-$(VR).src.rpm
 
-archive: bootupd8r-$(VERSION).tar.xz
+archive: bootupd8r-$(VERSION).tar.gz
 
-bootupd8r-$(VERSION).tar.xz :
-	@git archive --format=tar --prefix=bootupd8r-$(VERSION)/ HEAD -- \
+bootupd8r-$(VERSION).tar.gz :
+	@git archive --format=tar.gz --prefix=bootupd8r-$(VERSION)/ HEAD -- \
 		bootupd8r \
 		bootupd8r.service \
 		91-bootupd8r.preset \
-	| xz > $@
+	> $@
 
-bootupd8r-$(VR).src.rpm : bootupd8r.spec bootupd8r-$(VERSION).tar.xz
+bootupd8r-$(VR).src.rpm : bootupd8r.spec bootupd8r-$(VERSION).tar.gz
 	rpmbuild $(RPMBUILD_ARGS) -bs $<
 
 bootupd8r-$(VR).noarch.rpm : bootupd8r-$(VR).src.rpm
@@ -37,7 +37,7 @@ bootupd8r-$(VR).noarch.rpm : bootupd8r-$(VR).src.rpm
 	mock -r "$(MOCK_ROOT_NAME)" --rebuild bootupd8r-$(VR).src.rpm --no-clean
 
 clean :
-	@rm -vf bootupd8r-$(VERSION).tar.xz
+	@rm -vf bootupd8r-$(VERSION).tar.gz
 
 include tests/Makefile.tests.mk
 
